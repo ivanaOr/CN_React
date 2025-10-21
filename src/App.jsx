@@ -4,14 +4,10 @@ import './App.css'
 function App() {
   const [data, setData] = useState(null);
   useEffect(()=> {
-    fetch("http://129.213.52.221:3000/users",{ 
-      'mode': 'cors',
-      'headers': {
-          'Access-Control-Allow-Origin': '*',
-      }
-    }) 
+    fetch("http://localhost:3000/users") 
       .then((response) => response.json())
-      .then((data) => setData(data));
+      .then((data) => setData(data))
+      .catch((error) => console.error("Error al obtener datos:", error));
       
   }, []);
   return (
@@ -31,4 +27,5 @@ function App() {
   );
 }
 
-export default App
+export default App 
+
